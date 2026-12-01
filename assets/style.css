@@ -1,0 +1,40 @@
+:root {
+  --ioe-navy: #10243a;
+  --ioe-blue: #2878b5;
+  --ioe-muted: #66788a;
+  --ioe-border: #e4ebf2;
+  --ioe-bg: #f4f7fb;
+}
+body { background: var(--ioe-bg); color: var(--ioe-navy); font-family: Arial, sans-serif; }
+.app-shell { max-width: 1680px; padding: 22px 24px 12px; }
+.page-header { padding: 20px 22px 17px; margin-bottom: 18px; background: #fff; border: 1px solid var(--ioe-border); border-radius: 14px; box-shadow: 0 4px 18px rgba(16,36,58,.045); }
+.brand-kicker { color: var(--ioe-blue); font-size: 12px; font-weight: 800; letter-spacing: .16em; margin-bottom: 5px; }
+.page-title { color: var(--ioe-navy); font-weight: 750; font-size: clamp(23px, 3vw, 34px); margin: 0; }
+.page-subtitle { color: var(--ioe-muted); margin: 7px 0 0; font-size: 14px; }
+.prototype-pill { display: inline-block; border-radius: 999px; padding: 7px 11px; background: #e8f3fb; color: #1c6596; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+.header-note { color: var(--ioe-muted); font-size: 12px; margin-top: 7px; }
+.research-tabs .nav-tabs { border-bottom: 1px solid var(--ioe-border); gap: 5px; }
+.research-tabs .nav-link { color: #53677b; border: 0; padding: 12px 16px; font-size: 13px; }
+.research-tabs .nav-link.active { color: var(--ioe-blue); font-weight: 700; background: transparent; border-bottom: 3px solid var(--ioe-blue); }
+.control-panel, .chart-card, .metric-card { border: 1px solid var(--ioe-border); border-radius: 12px; box-shadow: 0 3px 14px rgba(16,36,58,.035); background: #fff; }
+.control-label { color: var(--ioe-muted); font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 7px; }
+.action-button { min-height: 39px; font-weight: 700; font-size: 12px; }
+.button-icon { margin-right: 5px; }
+.metric-card { border-left: 0; border-right: 0; border-bottom: 1px solid var(--ioe-border); }
+.metric-card .card-body { padding: 16px 17px; }
+.metric-label { color: var(--ioe-muted); font-size: 10px; font-weight: 800; letter-spacing: .07em; }
+.metric-value { color: var(--ioe-navy); font-size: clamp(20px, 2vw, 27px); font-weight: 750; margin-top: 7px; line-height: 1.2; overflow-wrap: anywhere; }
+.metric-detail { color: var(--ioe-muted); font-size: 11px; margin-top: 6px; }
+.chart-card .card-body { padding: 10px 12px 4px; }
+.chart-card .card-header { background: #fff; border-bottom: 1px solid var(--ioe-border); color: var(--ioe-navy); font-weight: 700; font-size: 13px; }
+.section-heading { color: var(--ioe-navy); font-size: 17px; font-weight: 750; margin: 14px 0 6px; }
+.helper-text, .assumption-list { color: var(--ioe-muted); font-size: 12px; line-height: 1.65; }
+.workflow-image { width: 100%; max-height: 560px; object-fit: contain; display: block; margin: 12px auto; }
+.app-footer { color: #8291a0; font-size: 10px; text-align: center; padding: 20px 0 8px; }
+@media (max-width: 767px) {
+  .app-shell { padding: 10px 9px; }
+  .page-header { padding: 16px 14px; }
+  .header-note { margin-bottom: 0; }
+  .research-tabs .nav-link { padding: 10px 9px; font-size: 11px; }
+  .metric-card .card-body { padding: 12px; }
+}

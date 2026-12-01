@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650">
+ <defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55728d"/></marker>
+  <style>
+   .h{font:700 30px Arial;fill:#10243a}.s{font:700 20px Arial;fill:#10243a}.t{font:16px Arial;fill:#53677b}.box{fill:#fff;stroke:#b9c9d8;stroke-width:2;rx:18}.blue{fill:#eaf3fb;stroke:#2878b5}.green{fill:#e9f6f0;stroke:#2b9b70}.amber{fill:#fff5e4;stroke:#d89b31}.teal{fill:#e7f6f4;stroke:#139c91}.arrow{stroke:#55728d;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  </style>
+ </defs>
+ <rect width="1400" height="650" fill="#f7f9fc"/>
+ <text x="700" y="55" text-anchor="middle" class="h">IOE 5.0 — Intelligent Dynamic Grid Power Management</text>
+ <text x="700" y="88" text-anchor="middle" class="t">Data → Forecast → Optimize → Dispatch → Monitor</text>
+ <rect x="45" y="150" width="245" height="150" class="box blue"/><text x="167" y="190" text-anchor="middle" class="s">Input data</text><text x="167" y="225" text-anchor="middle" class="t">Historical demand</text><text x="167" y="252" text-anchor="middle" class="t">Weather and renewables</text><text x="167" y="279" text-anchor="middle" class="t">Battery state / grid assets</text>
+ <rect x="360" y="150" width="245" height="150" class="box teal"/><text x="482" y="190" text-anchor="middle" class="s">XGBoost forecaster</text><text x="482" y="225" text-anchor="middle" class="t">Next-hour load estimate</text><text x="482" y="252" text-anchor="middle" class="t">Feature engineering</text><text x="482" y="279" text-anchor="middle" class="t">Prediction uncertainty*</text>
+ <rect x="675" y="150" width="245" height="150" class="box amber"/><text x="797" y="190" text-anchor="middle" class="s">LP optimizer</text><text x="797" y="225" text-anchor="middle" class="t">Generation scheduling</text><text x="797" y="252" text-anchor="middle" class="t">Battery constraints</text><text x="797" y="279" text-anchor="middle" class="t">Cost / CO₂ / unmet load</text>
+ <rect x="990" y="150" width="365" height="150" class="box green"/><text x="1172" y="190" text-anchor="middle" class="s">Grid dispatch controller</text><text x="1172" y="225" text-anchor="middle" class="t">Solar + wind + plant</text><text x="1172" y="252" text-anchor="middle" class="t">Battery charge / discharge</text><text x="1172" y="279" text-anchor="middle" class="t">Priority-aware load service</text>
+ <path d="M290 225 H350" class="arrow"/><path d="M605 225 H665" class="arrow"/><path d="M920 225 H980" class="arrow"/>
+ <rect x="265" y="405" width="350" height="145" class="box"/><text x="440" y="445" text-anchor="middle" class="s">Performance monitoring</text><text x="440" y="480" text-anchor="middle" class="t">Supply-demand balance · SOC</text><text x="440" y="508" text-anchor="middle" class="t">Unmet energy · curtailment</text>
+ <rect x="785" y="405" width="350" height="145" class="box blue"/><text x="960" y="445" text-anchor="middle" class="s">Research dashboard</text><text x="960" y="480" text-anchor="middle" class="t">Forecast and strategy comparison</text><text x="960" y="508" text-anchor="middle" class="t">Cost · emissions · CSV results</text>
+ <path d="M1172 300 V360 H440 V395" class="arrow"/><path d="M615 477 H775" class="arrow"/>
+ <path d="M960 405 V355 H482 V310" stroke="#9aaebe" stroke-width="2" stroke-dasharray="8 7" fill="none" marker-end="url(#arrow)"/>
+ <text x="700" y="610" text-anchor="middle" class="t">*Uncertainty estimation is a future extension; current forecast output is a point estimate.</text>
+</svg>
