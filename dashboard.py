@@ -72,7 +72,86 @@ def base_figure(title: str, x_title: str = "Hour of day", y_title: str = "Power 
 def blank_figure(title: str, x_title: str = "Hour of day", y_title: str = "Power (MW)"):
     return base_figure(title, x_title, y_title)
 
+def make_3d_grid_figure(df: pd.DataFrame):
+    fig = go.Figure()
 
+    # Main grid nodes
+    nodes = {
+        "Substation": (0, 0, 0),
+        "Solar Farm": (-5, 4, 1),
+        "Wind Farm": (-5, -4, 2),
+        "Power Plant": (5, 4, 1),
+        "Battery": (5, -4, 2),
+        "City Load": (0, 0, 5),
+    }
+
+    colors = {
+        "Substation": "#F4A62A",
+        "Solar Farm": "#FFD166",
+        "Wind Farm": "#4CC9F0",
+        "Power Plant": "#EF476F",
+        "Battery": "#06D6A0",
+        "City Load": "#118AB2",
+    }
+
+    # Transmission connections
+    connections = [
+        ("Substation", "Solar Farm"),
+        ("Substation", "Wind Farm"),
+        ("Substation", "Power Plant"),
+        ("Substation", "Battery"),
+        ("Substation", "City Load"),
+    ]
+
+    for start, end in connections:
+        x1, y1, z1 = nodes[start]
+        x2, y2, z2 = nodes[end]
+
+        fig.add_trace(go.Scatter3d(
+            x=[x1, x2],
+            y=[y1, y2],
+            z=[z1, z2],
+            mode="lines",
+            line={"color": "#5B6B7A", "width": 7},
+            hoverinfo="skip",
+            showlegend=False,
+        ))
+
+    # Grid components
+    for name, (x, y, z) in nodes.items():
+        fig.add_trace(go.Scatter3d(
+            x=[x],
+            y=[y],
+            z=[z],
+            mode="markers+text",
+            text=[name],
+            textposition="top center",
+            marker={
+                "size": 18,
+                "color": colors[name],
+                "line": {"color": "white", "width": 2},
+            },
+            name=name,
+            hovertemplate=f"{name}<extra></extra>",
+        ))
+
+    fig.update_layout(
+        title="3D Digital Twin Grid View",
+        template="plotly_dark",
+        height=600,
+        margin={"l": 0, "r": 0, "t": 55, "b": 0},
+        showlegend=False,
+        scene={
+            "xaxis": {"title": "Grid X", "showbackground": False},
+            "yaxis": {"title": "Grid Y", "showbackground": False},
+            "zaxis": {"title": "Power/Level", "showbackground": False},
+            "camera": {
+                "eye": {"x": 1.6, "y": 1.6, "z": 1.2}
+            },
+        },
+    )
+
+    return fig
 def make_live_figures(df: pd.DataFrame):
     supply = base_figure("Live supply and demand", "Hour of day", "Power (MW)")
     supply.add_trace(go.Scatter(x=df.Hour, y=df.Supply_MW, name="Delivered supply",
@@ -186,6 +265,23 @@ app.layout = dbc.Container([
                                  className="chart-card h-100"), lg=4),
             ], className="g-3 mb-3"),
             dbc.Row([
+                dbc.Col(
+                    dbc.Card(
+                        dbc.CardBody(
+                            dcc.Graph(
+                                id="digital-twin-3d-graph",
+                                config={
+                                    "displaylogo": False,
+                                    "responsive": True,
+                                },
+                            )
+                        ),
+                        className="chart-card h-100",
+                    ),
+                    lg=12,
+                ),
+            ], className="g-3 mb-3"),
+            dbc.Row([
                 dbc.Col(dbc.Card(dbc.CardBody(dcc.Graph(id="balance-graph", config={"displaylogo": False})),
                                  className="chart-card h-100"), lg=6),
                 dbc.Col(dbc.Card(dbc.CardBody(dcc.Graph(id="battery-graph", config={"displaylogo": False})),
@@ -280,7 +376,9 @@ app.layout = dbc.Container([
 @app.callback(
     Output("live-graph", "figure"), Output("kpi-row", "children"), Output("pie-chart", "figure"),
     Output("balance-graph", "figure"), Output("battery-graph", "figure"),
-    Output("log-table", "data"), Output("interval-component", "disabled"),
+    Output("digital-twin-3d-graph", "figure"),
+    Output("log-table", "data"),
+    Output("interval-component", "disabled"),
     Output("forecast-graph", "figure"), Output("research-kpis", "children"),
     Output("results-table", "data"), Output("results-table", "columns"),
     Output("energy-graph", "figure"), Output("cost-graph", "figure"),
@@ -294,7 +392,9 @@ def update_dashboard(n_intervals, start_clicks, strategy_name):
         state["last_results"] = None
         return (
             blank_figure("Live supply and demand"), [], blank_figure("Current generation mix"),
-            blank_figure("Grid balance before and after dispatch"), blank_figure("Battery state of charge", y_title="SOC (%)"),
+            blank_figure("Grid balance before and after dispatch"),
+            blank_figure("Battery state of charge", y_title="SOC (%)"),
+            blank_figure("3D Digital Twin Grid View"),
             [], False, blank_figure("Actual demand and one-step-ahead forecast"), [], [], [],
             blank_figure("Energy performance", y_title="Energy (MWh)"),
             blank_figure("Operating cost and emissions", y_title="Cumulative proxy"),
@@ -302,15 +402,16 @@ def update_dashboard(n_intervals, start_clicks, strategy_name):
 
     sim = state["simulation"]
     if triggered != "interval-component" or sim is None:
-        return (no_update,) * 13
+        return (no_update,) * 14
     row = sim.step()
     if row is None:
         return (no_update, no_update, no_update, no_update, no_update, no_update, True,
-                no_update, no_update, no_update, no_update, no_update, no_update)
+                no_update, no_update, no_update, no_update, no_update, no_update,no_update)
 
     df = pd.DataFrame(sim.history)
     state["last_results"] = df.copy()
     supply_fig, mix_fig, balance_fig, battery_fig = make_live_figures(df)
+    twin_3d_fig = make_3d_grid_figure(df)
     forecast_fig = make_forecast_figure(df)
 
     kpis = dbc.Row([
@@ -346,8 +447,22 @@ def update_dashboard(n_intervals, start_clicks, strategy_name):
 
     results = df.round(3).to_dict("records")
     columns = [{"name": c.replace("_", " "), "id": c} for c in df.columns]
-    return (supply_fig, kpis, mix_fig, balance_fig, battery_fig, sim.logs[:100], sim.hour >= 24,
-            forecast_fig, research_kpis, results, columns, energy_fig, cost_fig)
+    return (
+        supply_fig,
+        kpis,
+        mix_fig,
+        balance_fig,
+        battery_fig,
+        twin_3d_fig,
+        sim.logs[:100],
+        sim.hour >= 24,
+        forecast_fig,
+        research_kpis,
+        results,
+        columns,
+        energy_fig,
+        cost_fig,
+    )
 
 
 @app.callback(
